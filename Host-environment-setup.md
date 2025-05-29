@@ -39,7 +39,19 @@ This will enable some nice syntax highlighting, auto-completion and numerous oth
 
 - Clone our ```meta-spacelinux``` layer from [this repo](https://github.com/Lander0606/meta-spacelinux) into the ```layers``` folder in the project directory. Source the environment with ```source poky/oe-init-build-env build``` if needed and add the layer to the ```bblayers.conf``` in ```build/conf```.
 
-- Add the following lines to ```local.conf``` in ```build/conf``` to save some disk space during the build:
+- Add the following lines to ```local.conf``` in ```build/conf```:
+
+```bash
+# Set the right target board, in our case the Jetson Orin Nano
+MACHINE = "jetson-orin-nano-devkit"
+
+# Set the right distribution to be build
+DISTRO = "spacelinux"
+
+# Change any other feature
+```
+
+- Optional: Add the following lines to ```local.conf``` in ```build/conf``` to save some disk space during the build:
 
 ```bash
 # Remove the previously built image after a new one is created to save disk space.
